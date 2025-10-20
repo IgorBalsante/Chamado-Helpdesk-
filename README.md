@@ -89,3 +89,8 @@ Para suporte ou dúvidas, entre em contato com o departamento de TI.
 
 ---
 *Documentação atualizada em 20/10/2025*
+
+<div style="text-align: center; margin-top: 30px;">
+  <img src="https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow" alt="Status: Em Desenvolvimento">
+  <img src="https://img.shields.io/badge/Versão-0.9.0-orange" alt="Versão: 0.9.0">
+</div>
