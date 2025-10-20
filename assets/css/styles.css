@@ -1,0 +1,443 @@
+/* Reset e Estilos Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-image: url(../images/fundo.jpg);
+    background-size: cover;
+    background-position: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Estilo do Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal.show {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+}
+
+.modal.show .modal-content {
+    transform: translateY(0);
+}
+
+.modal h3 {
+    margin-top: 0;
+    color: #2c3e50;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.modal p {
+    margin: 0 0 20px 0;
+    color: #555;
+    line-height: 1.5;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* Estilo do Formulário */
+.form-container {
+    background-color: #e8f5e9;
+    border-radius: 12px;
+    padding: 15px 20px;
+    margin: 15px auto;
+    max-width: 750px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(42px);
+    -webkit-backdrop-filter: blur(42px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 6px 3px rgba(255, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+
+    transition: all 0.3s ease;
+}
+.form-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(110, 101, 101, 0.953)2),
+      transparent
+    ;
+}
+.form-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.8),
+      transparent,
+      rgba(255, 255, 255, 0.561)
+    );
+}
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-section {
+    margin-bottom: 0;
+}
+
+/* Estilo do título do formulário */
+.form-grid > h2:first-child {
+    color: #000000;
+    margin: 0 auto 20px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 1.6rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 12px 45px;
+    width: fit-content;
+    min-width: 260px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #8ba888, #a8c4a0);
+    color: #000000;
+    text-shadow: 2px 2px 0 #ffffff, 
+                 -1px -1px 0 #ffffff, 
+                 1px -1px 0 #ffffff, 
+                 -1px 1px 0 #ffffff, 
+                 1px 1px 0 #ffffff;
+    box-shadow: 5px 5px 15px #7a9a76,
+                -5px -5px 15px #c3d9bd,
+                inset 3px 3px 5px rgba(0,0,0,0.1),
+                inset -3px -3px 5px rgba(255,255,255,0.5);
+    border: 1px solid rgba(255,255,255,0.3);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    text-shadow: 1px 1px 1px rgba(255,255,255,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: scale(1.05);
+}
+
+/* Efeito hover suave */
+.form-grid > h2:first-child:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 8px 8px 20px #6b8c6a, 
+                -8px -8px 20px #c3d9bd,
+                inset 3px 3px 5px rgba(0,0,0,0.15),
+                inset -3px -3px 5px rgba(255,255,255,0.5);
+}
+
+/* Efeito de brilho ao passar o mouse */
+.form-grid > h2:first-child::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: 0.5s;
+}
+
+.form-grid > h2:first-child:hover::after {
+    left: 100%;
+}
+
+/* Estilo original do form-row */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+
+
+/* Estilo dos campos de entrada com efeito de profundidade */
+label {
+    color: white;
+}
+
+
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+    width: 100%;
+    padding: 9px 13px;
+    border: none;
+    border-bottom: 1px solid #c8e6c9;
+    font-size: 1.rem;
+    transition: all 0.3s ease;
+    background: none;
+    color: white;
+    font-family: 'Roboto', sans-serif;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #81c784;
+    box-shadow: 0 0 0 2px rgba(129, 199, 132, 0.3);
+}
+
+/* Estilo específico para textarea */
+textarea {
+    resize: vertical;
+    height: 80px;
+    line-height: 1.5;
+}
+
+/* Estilo para select */
+select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 36px;
+    color: #000; /* Cor do texto padrão (preto) */
+}
+
+/* Garante que o placeholder fique visível */
+select:required:invalid {
+    color: rgba(255, 255, 255, 0.422);
+}
+
+/* Estilo para o dropdown (opções) */
+select option {
+    color: #000; /* Cor do texto das opções */
+    background-color: #fff; /* Fundo branco para as opções */
+    padding: 8px 12px;
+}
+
+/* Estilo para a opção padrão (placeholder) */
+select option[value=""] {
+    color: rgba(255, 255, 255, 0.422) !important;
+}
+
+/* Estilo para quando uma opção é selecionada */
+select:focus, select:active {
+    color: #fff;
+}
+
+/* Estilo para quando o select tem um valor válido selecionado */
+select:not(:invalid) {
+    color: #fff;
+}
+
+/* Efeito de foco */
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    box-shadow: inset 2px 2px 4px #c9c9c9, 
+                inset -2px -2px 4px #f7f7f7,
+                0 0 0 2px rgba(44, 62, 80, 0.2);
+}
+
+/* Efeito hover suave */
+input[type="text"]:hover:not(:focus),
+input[type="email"]:hover:not(:focus),
+select:hover:not(:focus),
+textarea:hover:not(:focus) {
+    box-shadow:  1px 1px 5px #c9c9c9, 
+                 1px 1px 5px #ffffff;
+}
+
+/* Placeholder estilizado */
+::placeholder {
+    color:  rgba(255, 255, 255, 0.555);;
+    opacity: 1;
+}
+
+/* Estilo para campos desabilitados */
+input:disabled,
+select:disabled,
+textarea:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    color: #fff;
+}
+
+/* Estilo para a opção selecionada no dropdown */
+select option:checked,
+select option:checked:focus {
+    color: #fff;
+    background-color: #4caf50; /* Cor de fundo quando selecionado */
+}
+
+/* Estilo para destacar a opção ao passar o mouse */
+select option:hover {
+    background-color: #e0e0e0;
+    color: #000;
+}
+
+
+/* Botões */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 15px;
+    padding-top: 10px;
+}
+
+/* Estilo dos botões */
+.btn {
+    padding: 9px 18px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn i {
+    font-size: 1.1rem;
+}
+
+.btn-primary,
+.btn-secondary {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+    background-color: #c8e6c9;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(76, 175, 80, 0.2);
+}
+
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-bottom: 5px;
+    }
+    
+    .form-grid {
+        gap: 5px;
+    }
+    
+    .form-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .logo h1 {
+        font-size: 1.8rem;
+    }
+    
+    .logo h2 {
+        font-size: 1.1rem;
+    }
+    
+    .quality-policy h2 {
+        font-size: 1.3rem;
+    }
+    
+    .policy-list li {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-container {
+        padding: 15px 12px;
+        margin-bottom: 15px;
+    }
+    
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+    
+    .logo h2 {
+        font-size: 1rem;
+    }
+    
+    .quality-policy h2 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+    
+    .policy-list li {
+        font-size: 0.85rem;
+        margin-bottom: 10px;
+    }
+    
+    .btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+}

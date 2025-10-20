@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site de Chamados Helpdesk</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <form id="userForm" class="form-grid" method="POST" action="">
+                <h2>Chamado Helpdesk</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" placeholder="seu.email@cabg.com.br" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Nome:</label>
+                        <input type="text" placeholder="Digite o seu nome completo" id="name" name="name" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="responsible">Gestor/Gestora:</label>
+                        <select id="responsible" name="responsible" required>
+                            <option value="" disabled selected>Selecione o seu gestor</option>
+                            <option value="Carlos Eduardo">Carlos Eduardo</option>
+                            <option value="Fernanda Lima">Fernanda Lima</option>
+                            <option value="Rafael Costa">Rafael Costa</option>
+                            <option value="Juliana Almeida">Juliana Almeida</option>
+                            <option value="Marcos Vinícius">Marcos Vinícius</option>
+                            <option value="Patrícia Santos">Patrícia Santos</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sector">Setor:</label>
+                        <input type="text" placeholder="Informe o seu gestor no campo anterior" id="sector" name="sector" required readonly>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="description">Descrição do Problema/Ajuste:</label>
+                        <textarea id="description" name="description" rows="5" required></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Enviar
+                    </button>
+                    <button type="reset" class="btn btn-secondary">
+                        <i class="fas fa-eraser"></i> Limpar
+                    </button>
+                </div>
+            </form>
+        </div>
+    
+    <!-- Modal de Confirmação -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <h3>Confirmar Envio</h3>
+            <p>Tem certeza que deseja enviar este chamado?</p>
+            <div class="modal-buttons">
+                <button type="button" id="confirmBtn" class="btn btn-primary">Confirmar</button>
+                <button type="button" id="cancelBtn" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+    <script>
+        // Removendo o evento de submit antigo, pois será controlado pelo modal
+        const form = document.getElementById('userForm');
+        form.onsubmit = null;
+    </script>
+</body>
+</html>
